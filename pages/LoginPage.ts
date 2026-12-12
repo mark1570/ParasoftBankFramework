@@ -1,11 +1,11 @@
-import { Page, expect } from '@playwright/test';
+import { page, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class LoginPage extends BasePage {
-  private usernameInput = this.page.locator('input[name="username"]');
-  private passwordInput = this.page.locator('input[name="password"]');
-  private loginButton = this.page.getByRole('button', { name: 'Log In' });
-  private errorMessage = this.page.locator('.error');
+  private usernameInput =page.locator("input[name='username']");
+  private passwordInput = page.locator("input[name='password']");
+  private loginButton = page.getByRole('button', { name: 'Log In' });
+  private errorMessage = page.getByText('The username and password could not be verified.');
 
   constructor(page: Page) {
     super(page);

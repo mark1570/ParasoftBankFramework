@@ -1,14 +1,19 @@
-import { test } from '../fixtures/pages.fixture';
-import { users } from '../utils/testData';
+// tests/auth/login.spec.ts
+import { test, expect } from '../../src/fixtures/test-fixtures';
+import { invalidLogins } from '../../src/data/invalidLogins';
 
-test('valid user can log in', async ({ loginPage, accountsPage }) => {
-  await loginPage.open();
-  await loginPage.login(users.valid.username, users.valid.password);
-  await accountsPage.verifyLoaded();
-});
+test.describe('Login', () => {
+  test('valid login with a freshly registered user', async ({ loginPage, accountsPage, registeredUser }) => {
+    await loginPage.open();
+    await loginPage.login(registeredUsesr.username, registeredUser.password);
+    await accountsPage.verifyLoggedIn();
+  });
 
-test('invalid user sees an error', async ({ loginPage }) => {
-  await loginPage.open();
-  await loginPage.login(users.invalid.username, users.invalid.password);
-  await loginPage.verifyErrorShown();
+  for (const data of invalidLogins) {
+    test(`invalid login: ${data.name}`, async ({ loginPage }) => {
+      await loginPage.open();
+      await loginPage.login(data.username, data.password);
+      await loginPage.verifyErrorMessage(data.error);
+    });
+  }
 });

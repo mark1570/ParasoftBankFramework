@@ -15,7 +15,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   use: {
-    baseURL: 'https://parabank.parasoft.com/parabank/',
+    baseURL: 'https://parabank.parasoft.com',
     headless: false,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',

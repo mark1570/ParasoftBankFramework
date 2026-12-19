@@ -1,25 +1,22 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
-
 export default defineConfig({
   testDir: './tests',
+  workers: 2,
+
+  reporter: [
+    ['list'],                                              // live output in terminal
+    ['html', { outputFolder: 'playwright-report', open: 'never' }],  // HTML report
+  ],
+
   use: {
     baseURL: 'https://parabank.parasoft.com',
     headless: false,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
+    video: 'retain-on-failure',   // optional: keep video only for failures
   },
+
   projects: [
     {
       name: 'chrome',

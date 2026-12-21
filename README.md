@@ -16,13 +16,16 @@ npx playwright test
 ```
 
 Run a specific test file:
-
 ```powershell
 npx playwright test tests/login.spec.ts
 ```
+The valid ParaBank login test reads credentials from the Git-ignored
+`test-data/PB-bankLogin.local.json` file. Run only the valid-login test with:
+```powershell
+npx playwright test tests/login.spec.ts --grep "valid login"
+```
 
 Open the HTML report:
-
 ```powershell
 npx playwright show-report
 ```

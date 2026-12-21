@@ -3,6 +3,12 @@ target/
 .idea/
 *.class
 
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+test-data/PB-bankLogin.local.json
+
 # Playwright
 node_modules/
 /test-results/

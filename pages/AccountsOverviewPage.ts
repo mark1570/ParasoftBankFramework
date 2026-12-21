@@ -13,6 +13,6 @@ export class AccountsOverviewPage extends BasePage {
   }
 
   async logout() {
-    await this.clickMenu('Log Out');
+    await this.page.getByRole('link', { name: 'Log Out' }).click();
   }
 }

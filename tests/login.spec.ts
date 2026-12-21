@@ -1,12 +1,12 @@
 // tests/login.spec.ts
-import { test } from '../src/fixtures/testFixture';
+import { test } from '../fixtures/test-fixture';
 
 const invalidLogins = [
   {
     name: 'invalid credentials',
     username: 'invalid-user',
     password: 'invalid-password',
-    error: 'Invalid username or password.',
+    error: 'The username and password could not be verified.',
   },
 ];
 
@@ -14,7 +14,7 @@ test.describe('Login', () => {
   test('valid login with a freshly registered user', async ({ loginPage, accountsPage, registeredUser }) => {
     await loginPage.open();
     await loginPage.login(registeredUser.username, registeredUser.password);
-    await accountsPage.verifyLoggedIn();
+    await accountsPage.verifyLoaded();
   });
 
   for (const data of invalidLogins) {

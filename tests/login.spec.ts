@@ -1,24 +1,21 @@
-// tests/login.spec.ts
-import { test } from '../fixtures/test-fixture';
-
-const invalidLogins = [
-  {
-    name: 'invalid credentials',
-    username: 'invalid-user',
-    password: 'invalid-password',
-    error: 'The username and password could not be verified.',
-  },
-];
-
+import { test } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { AccountsOverviewPage } from '../pages/AccountsOverviewPage';
+import { getValidLoginCredentials, invalidLogins } from '../test-data/PB-bankLoginData';
 test.describe('Login', () => {
-  test('valid login with a freshly registered user', async ({ loginPage, accountsPage, registeredUser }) => {
+  test('valid login', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    const accountsPage = new AccountsOverviewPage(page);
+    const validUser = getValidLoginCredentials();
     await loginPage.open();
-    await loginPage.login(registeredUser.username, registeredUser.password);
+    await loginPage.login(validUser.username, validUser.password);
     await accountsPage.verifyLoaded();
   });
 
   for (const data of invalidLogins) {
-    test(`invalid login: ${data.name}`, async ({ loginPage }) => {
+    test(`invalid login: ${data.name}`, async ({ page }) => {
+      const loginPage = new LoginPage(page);
+
       await loginPage.open();
       await loginPage.login(data.username, data.password);
       await loginPage.verifyErrorMessage(data.error);

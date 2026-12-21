@@ -10,7 +10,7 @@ export default defineConfig({
   ],
 
   use: {
-    baseURL: 'https://parabank.parasoft.com',
+    baseURL: 'https://parabank.parasoft.com/parabank/',
     headless: false,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',

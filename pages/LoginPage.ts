@@ -22,7 +22,7 @@ export class LoginPage {
 
   // 3. Navigate to Login Page
   async open() {
-    await this.page.goto('/index.htm');
+    await this.page.goto('index.htm');
   }
 
   // 4. Login Method

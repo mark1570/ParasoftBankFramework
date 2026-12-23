@@ -11,6 +11,10 @@ export interface InvalidLogin extends LoginCredentials {
   error: string;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 export function getValidLoginCredentials(): LoginCredentials {
   const credentialsFile = resolve(__dirname, 'PB-bankLogin.local.json');
 
@@ -21,20 +25,16 @@ export function getValidLoginCredentials(): LoginCredentials {
   }
 
   const credentials: unknown = JSON.parse(readFileSync(credentialsFile, 'utf8'));
-  if (
-    typeof credentials !== 'object' ||
-    credentials === null ||
-    !('username' in credentials) ||
-    typeof credentials.username !== 'string' ||
-    !credentials.username ||
-    !('password' in credentials) ||
-    typeof credentials.password !== 'string' ||
-    !credentials.password
-  ) {
+  if (!isRecord(credentials)) {
     throw new Error('The local ParaBank login data must contain non-empty username and password strings.');
   }
 
-  return { username: credentials.username, password: credentials.password };
+  const { username, password } = credentials;
+  if (typeof username !== 'string' || !username || typeof password !== 'string' || !password) {
+    throw new Error('The local ParaBank login data must contain non-empty username and password strings.');
+  }
+
+  return { username, password };
 }
 
 export const invalidLogins: InvalidLogin[] = [

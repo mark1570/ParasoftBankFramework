@@ -3,6 +3,8 @@ import { LoginPage } from '../pages/LoginPage';
 import { AccountsOverviewPage } from '../pages/AccountsOverviewPage';
 import { getValidLoginCredentials, invalidLogins } from '../test-data/PB-bankLoginData';
 test.describe('Login', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
   test('valid login', async ({ page }) => {
     const loginPage = new LoginPage(page);
     const accountsPage = new AccountsOverviewPage(page);
